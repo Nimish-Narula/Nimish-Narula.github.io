@@ -33,10 +33,11 @@ Nimish-Narula.github.io/
     ├── Nimish_Narula_DV_Resume.pdf
     └── photo.jpg
 
-
 Connect:
 LinkedIn: https://www.linkedin.com/in/nimishnarula/
+
 GitHub: https://github.com/Nimish-Narula
+
 Email: nimishnarula2002@gmail.com
 
 Built and maintained by Nimish Narula.
