@@ -1,509 +1,584 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description" content="Nimish Narula | Design Verification Engineer specializing in SystemVerilog, UVM and digital protocol verification.">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nimish Narula | Design Verification Engineer</title>
-
+<meta name="description" content="Nimish Narula, Design Verification Engineer. UVM and SystemVerilog verification of SPI, UART, APB, AXI and AHB IP.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Cpath d='M6 22h5v-10h6v10h9' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+/* Apply saved theme before paint to avoid a flash */
+try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}
+</script>
 <style>
-:root {
-  --bg: #080d18;
-  --panel: #101a2b;
-  --text: #edf3ff;
-  --muted: #9baac0;
-  --blue: #55b8ff;
-  --border: #23334a;
+:root{
+  --bg:#000; --fg:#f2f2f2; --mut:#8c8c8c; --line:#2b2b2b; --pnl:#0e0e0e; --hi:#1a1a1a;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
+[data-theme="light"]{--bg:#fff;--fg:#0a0a0a;--mut:#666;--line:#d9d9d9;--pnl:#f5f5f5;--hi:#ebebeb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.65;transition:background .3s,color .3s;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.wrap{width:min(1120px,90%);margin:auto}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;font-weight:600}
+.mono{font-family:var(--mono)}
+.mut{color:var(--mut)}
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.brand{font-weight:600;letter-spacing:-.01em;margin-right:auto}
+.links{display:flex;gap:26px;font-size:14px;color:var(--mut)}
+.links a:hover{color:var(--fg)}
+.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--fg);cursor:pointer;font-size:16px;display:grid;place-items:center;transition:border-color .2s}
+.icon-btn:hover{border-color:var(--fg)}
+#menu{display:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border:1px solid var(--fg);border-radius:6px;font-size:14px;font-weight:500;background:none;color:var(--fg);cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.btn.solid{background:var(--fg);color:var(--bg)}
+.btn.solid:hover{background:none;color:var(--fg)}
+.btn.sm{padding:7px 14px;font-size:13px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+#circuit{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.hero .wrap{position:relative;padding:72px 0 72px}
+.hero h1{font-size:clamp(38px,5.6vw,78px);max-width:14ch;margin-bottom:24px}
+.status{display:inline-flex;align-items:center;gap:10px;font:12px var(--mono);letter-spacing:.04em;padding:7px 14px;border:1px solid var(--line);border-radius:99px;margin-bottom:32px;background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--fg);animation:blink 2.4s ease-in-out infinite}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:56px;align-items:center}
+.die{margin:0;width:100%;max-width:400px;justify-self:end}
+.die svg{width:100%;height:auto;display:block}
+.die .pk,.die .die-r,.die .b{fill:none;stroke:var(--fg);stroke-width:1.2}
+.die .die-r{opacity:.35;stroke-dasharray:2 4}
+.die .pin{stroke:var(--fg);stroke-width:1.4;fill:none;opacity:.5}
+.die .dut{fill:var(--hi)}
+.die .dot{fill:var(--fg)}
+.die text{font:10px var(--mono);fill:var(--fg);text-anchor:middle}
+.die .rt{fill:none;stroke:var(--fg);stroke-width:1;opacity:.35}
+.die .pl{fill:none;stroke:var(--fg);stroke-width:2;stroke-dasharray:3 17;animation:flowd 1.6s linear infinite}
+.die figcaption{font:12px var(--mono);color:var(--mut);margin-top:8px;text-align:center}
+@keyframes flowd{to{stroke-dashoffset:-20}}
+.hero .lead{max-width:56ch;color:var(--mut);font-size:18px}
+.hero .lead b{color:var(--fg);font-weight:500}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.bench{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;margin-top:64px}
+.panel{background:var(--pnl);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.bar{display:flex;gap:7px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font:12px var(--mono);color:var(--mut)}
+.bar i{width:9px;height:9px;border-radius:50%;border:1px solid var(--mut)}
+.bar span{margin-left:8px}
+#term{padding:16px;font:13px/1.8 var(--mono);min-height:236px;white-space:pre-wrap;word-break:break-word}
+#term .p{color:var(--fg)} #term .o{color:var(--mut)}
+.cur{display:inline-block;width:8px;height:15px;background:var(--fg);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#wave{display:block;width:100%;height:auto;padding:10px 8px 0}
+#wave .sig{fill:none;stroke:var(--fg);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s ease forwards}
+#wave .ph{fill:var(--fg);opacity:.07}
+#wave text{font:10px var(--mono);fill:var(--mut)}
+#wave .scan{stroke:var(--fg);stroke-width:1;opacity:.5;animation:scan 7s linear 1.8s infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes scan{from{transform:translateX(0)}to{transform:translateX(480px)}}
+.cap{padding:6px 14px 14px;font-size:13px;color:var(--mut)}
+
+/* sections */
+section{padding:96px 0;border-bottom:1px solid var(--line)}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;margin-bottom:48px}
+.sec-h h2{font-size:clamp(28px,4vw,44px)}
+.sec-h p{color:var(--mut);max-width:52ch;align-self:end}
+.about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:56px;align-items:start}
+.chip{position:relative;aspect-ratio:4/5;border:1px solid var(--fg);border-radius:6px;margin:0 14px;background:var(--pnl)}
+.chip::before,.chip::after{content:"";position:absolute;top:14px;bottom:14px;width:14px;background:repeating-linear-gradient(var(--fg) 0 2px,transparent 2px 14px)}
+.chip::before{left:-14px}.chip::after{right:-14px}
+.chip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:5px;filter:grayscale(1) contrast(1.05)}
+.chip .frame{position:absolute;inset:8px;border:1px solid var(--line);border-radius:3px;pointer-events:none;z-index:2}
+.chip .who{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;padding:10px 12px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);font-size:13px;line-height:1.4}
+.chip .who b{display:block;font-weight:600}.chip .who span{color:var(--mut)}
+.ph-note{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:6px;color:var(--mut);font:12px var(--mono);padding:16px}
+.ph-note b{font:600 56px var(--sans);color:var(--fg);letter-spacing:-.04em}
+.about p{max-width:62ch;margin-bottom:18px;font-size:17px}
+.facts{margin-top:28px;border-top:1px solid var(--line);max-width:62ch}
+.facts div{display:flex;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts dt{width:110px;color:var(--mut);flex:none}
+
+/* skills */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;padding:20px 0;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
+.row:hover{background:var(--pnl);padding-left:14px}
+.row h3{font-size:16px;font-weight:500}
+.row ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.row li{font:13px var(--mono);padding:4px 10px;border:1px solid var(--line);border-radius:4px}
+
+/* timeline */
+.tl{border-left:1px solid var(--line);margin-left:6px}
+.job{position:relative;padding:0 0 44px 32px}
+.job::before{content:"";position:absolute;left:-6px;top:8px;width:11px;height:11px;background:var(--bg);border:1px solid var(--fg)}
+.job.now::before{background:var(--fg)}
+.job h3{font-size:22px}
+.job .meta{color:var(--mut);font-size:14px;margin:4px 0 14px}
+.job ul{padding-left:18px;max-width:72ch;color:var(--mut)}
+.job li{margin-bottom:8px}.job li::marker{color:var(--fg)}
+
+/* projects */
+.flag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.flagc{padding:32px;gap:18px}.flagc h3{font-size:26px}.flagc .mw{width:110px}
+.minis .card{padding:22px;gap:12px}.minis h3{font-size:18px}.minis .mw{width:64px}
+.sub{margin:72px 0 24px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:32px}
+.sub h3{font-size:clamp(22px,3vw,30px)}.sub p{color:var(--mut);max-width:48ch;font-size:15px}
+.spec{border-bottom:1px solid var(--line)}
+.spec div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.spec dt{font:12px var(--mono);color:var(--mut);padding-top:2px;transition:color .2s}
+.spec div:hover dt{color:var(--fg)}
+.spec b{font-weight:600}
+.find{border:1px solid var(--fg);border-radius:6px;padding:14px 16px;font-size:14px}
+.find span{display:block;font:12px var(--mono);color:var(--mut);margin-bottom:4px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:auto}
+.vp{font:500 14px var(--sans);border-bottom:1px solid var(--fg);padding:2px 0;transition:opacity .2s}
+a.vp:hover{opacity:.65}
+.vp.off{color:var(--mut);border-bottom:1px dashed var(--line);cursor:default}
+.card{background:var(--pnl);border:1px solid var(--line);border-radius:10px;padding:26px;display:flex;flex-direction:column;gap:14px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--fg);transform:translateY(-3px)}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.card h3{font-size:21px}
+.card p{color:var(--mut);font-size:15px}
+.mw{flex:none;width:92px;height:26px;margin-top:4px}
+.mw path{fill:none;stroke:var(--fg);stroke-width:1.5;stroke-dasharray:3 3;opacity:.7}
+.card:hover .mw path{animation:flow .8s linear infinite;opacity:1}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font:12px var(--mono);padding:3px 9px;border:1px solid var(--line);border-radius:4px;color:var(--mut)}
+.more{align-self:flex-start;background:none;border:0;border-bottom:1px solid var(--fg);color:var(--fg);font:500 14px var(--sans);padding:2px 0;cursor:pointer}
+.drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.card.open .drawer{grid-template-rows:1fr}
+.drawer>div{overflow:hidden}
+.drawer ul{padding:4px 0 0 18px;font-size:14px;color:var(--mut)}
+.drawer li{margin-bottom:8px}.drawer li::marker{font-family:var(--mono);color:var(--fg)}
+.drawer .note{font:12px var(--mono);margin-top:10px;color:var(--mut)}
+
+/* contact */
+.reach .intro{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+.reach h2{font-size:clamp(34px,5.4vw,64px);margin-bottom:16px}
+.reach .intro p{color:var(--mut);max-width:48ch;font-size:17px}
+.crow{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,2fr) 52px;align-items:center;gap:24px;padding:34px 24px;border-top:1px solid var(--line);transition:background .2s,color .2s,padding .25s}
+.crow:last-child{border-bottom:1px solid var(--line)}
+.crow b{font-size:clamp(28px,4vw,48px);letter-spacing:-.02em;line-height:1}
+.crow .id{font:500 clamp(16px,2.2vw,24px) var(--mono);overflow-wrap:anywhere}
+.crow .go{width:48px;height:48px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:20px;transition:transform .25s}
+.crow:hover,.crow:focus-visible{background:var(--fg);color:var(--bg);padding-left:36px}
+.crow:hover .go,.crow:focus-visible .go{transform:rotate(-45deg)}
+footer{padding:28px 0;color:var(--mut);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:860px){
+  .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 5%}
+  .links.open{display:flex}.links a{padding:12px 0;border-bottom:1px solid var(--line)}
+  #menu{display:grid}
+  .nav .btn{display:none}
+  .bench,.about,.sec-h,.hero-grid,.flag,.minis,.row{grid-template-columns:minmax(0,1fr)}
+  .bench{margin-top:44px}.sec-h,.row{gap:12px}.about{gap:40px}
+  .chip{max-width:280px}.die{justify-self:start;max-width:320px}
+  .crow{grid-template-columns:minmax(0,1fr) 44px;gap:8px 16px;padding:26px 16px}
+  .crow .id{grid-column:1;grid-row:2}.crow .go{grid-column:2;grid-row:1/3;width:44px;height:44px}
+  .crow:hover,.crow:focus-visible{padding-left:16px}
+  section{padding:72px 0}.hero .wrap{padding:64px 0 48px}
 }
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  line-height: 1.7;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.container {
-  width: 88%;
-  max-width: 1100px;
-  margin: auto;
-}
-
-/* Navigation */
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(8,13,24,.94);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(12px);
-}
-
-.navbar {
-  min-height: 72px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 21px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.logo span {
-  color: var(--blue);
-}
-
-.nav-links {
-  display: flex;
-  gap: 25px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.nav-links a:hover {
-  color: var(--blue);
-}
-
-/* Hero */
-
-.hero {
-  min-height: 590px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 90px 0;
-}
-
-.tag {
-  color: var(--blue);
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  font-size: 12px;
-  margin-bottom: 20px;
-}
-
-h1 {
-  font-size: clamp(43px, 7vw, 78px);
-  line-height: 1.12;
-  letter-spacing: -2px;
-  margin-bottom: 22px;
-}
-
-h1 span {
-  color: var(--blue);
-}
-
-.hero p {
-  max-width: 650px;
-  color: var(--muted);
-  font-size: 17px;
-}
-
-.buttons {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-top: 32px;
-}
-
-.btn {
-  padding: 11px 22px;
-  border: 1px solid var(--blue);
-  color: var(--blue);
-  border-radius: 5px;
-  font-size: 14px;
-  transition: .2s;
-}
-
-.btn.primary {
-  background: var(--blue);
-  color: #08111d;
-  font-weight: bold;
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-}
-
-/* Sections */
-
-section {
-  padding: 80px 0;
-  border-top: 1px solid var(--border);
-}
-
-.section-title {
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-
-.section-intro {
-  color: var(--muted);
-  margin-bottom: 35px;
-}
-
-.about-text {
-  max-width: 800px;
-  color: var(--muted);
-}
-
-/* Skills */
-
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.skill {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 9px 16px;
-  border-radius: 5px;
-  font-size: 14px;
-}
-
-/* Projects */
-
-.projects {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.project {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 26px;
-  border-radius: 9px;
-  transition: .25s;
-}
-
-.project:hover {
-  transform: translateY(-5px);
-  border-color: var(--blue);
-}
-
-.project-number {
-  color: var(--blue);
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-.project h3 {
-  margin: 13px 0;
-  font-size: 20px;
-}
-
-.project p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.tags {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
-
-.tags span {
-  background: #192b40;
-  color: var(--blue);
-  padding: 4px 9px;
-  font-size: 12px;
-  border-radius: 4px;
-}
-
-/* Experience */
-
-.experience-card {
-  background: var(--panel);
-  border-left: 3px solid var(--blue);
-  padding: 25px;
-  border-radius: 5px;
-}
-
-.experience-card p {
-  color: var(--muted);
-}
-
-/* Contact */
-
-.contact-box {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 35px;
-}
-
-.contact-box p {
-  color: var(--muted);
-  margin: 12px 0 22px;
-}
-
-footer {
-  padding: 25px 0;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  text-align: center;
-  font-size: 13px;
-}
-
-/* Mobile */
-
-@media(max-width:700px) {
-  .navbar {
-    flex-direction: column;
-    padding: 14px 0;
-    gap: 12px;
-  }
-
-  .nav-links {
-    gap: 13px;
-    flex-wrap: wrap;
-    justify-content: center;
-    font-size: 12px;
-  }
-
-  .projects {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    min-height: 480px;
-  }
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  #wave .sig{stroke-dashoffset:0}
 }
 </style>
 </head>
-
 <body>
 
 <nav>
-  <div class="container navbar">
-    <a href="#" class="logo">NIMISH<span>.</span></a>
-
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Nimish Narula</a>
+    <div class="links" id="links">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
     </div>
+    <a class="btn sm" data-resume download>Download resume</a>
+    <button class="icon-btn" id="theme" aria-label="Switch between dark and light mode" title="Switch theme">&#9680;</button>
+    <button class="icon-btn" id="menu" aria-label="Open menu" aria-expanded="false">&#9776;</button>
   </div>
 </nav>
 
-<header class="container hero">
-  <div class="tag">Design Verification Engineer</div>
+<header class="hero" id="top">
+  <canvas id="circuit" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="status"><i></i>DESIGN VERIFICATION ENGINEER &middot; OPEN TO OPPORTUNITIES</div>
+    <div class="hero-grid"><div>
+    <h1>I build the testbenches that try to break the RTL.</h1>
+    <p class="lead"><b>Design Verification Engineer</b> at AndGate Informatics. I build UVM and SystemVerilog environments for serial and AMBA-bus IP: SPI, UART, APB, AXI and AHB.</p>
+    <div class="cta">
+      <a class="btn solid" data-resume download>Download resume</a>
+      <a class="btn" href="#projects">See the verification work</a>
+      <a class="btn" data-gh target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" data-li target="_blank" rel="noopener">LinkedIn</a>
+    </div>
 
-  <h1>Hi, I'm<br><span>Nimish Narula.</span></h1>
+    </div>
+    <figure class="die">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Diagram of a UVM environment around a DUT inside a chip package">
+        <path id="pins" class="pin"/>
+        <rect class="pk" x="20" y="20" width="360" height="360" rx="10"/><circle class="dot" cx="38" cy="38" r="3"/>
+        <rect class="die-r" x="55" y="55" width="290" height="290" rx="4"/>
+        <path class="rt" d="M200 114V150"/><path class="rt" d="M200 250V286"/><path class="rt" d="M133 200H150"/><path class="rt" d="M250 303H300V225"/>
+        <rect class="b dut" x="150" y="150" width="100" height="100"/><text x="200" y="204">DUT</text>
+        <rect class="b" x="150" y="80" width="100" height="34"/><text x="200" y="101">driver</text>
+        <rect class="b" x="150" y="286" width="100" height="34"/><text x="200" y="307">monitor</text>
+        <rect class="b" x="75" y="175" width="58" height="50"/><text x="104" y="204">SVA</text>
+        <rect class="b" x="267" y="175" width="66" height="50"/><text x="300" y="204">scoreboard</text>
+      </svg>
+      <figcaption>UVM environment around a DUT</figcaption>
+    </figure></div>
 
-  <p>
-    Electronics and Communication Engineer with experience
-    in digital design verification, SystemVerilog, UVM
-    and protocol-based verification. Interested in building
-    reliable and thoroughly verified digital systems.
-  </p>
-
-  <div class="buttons">
-    <a href="#projects" class="btn primary">Explore Projects</a>
-    <a href="#contact" class="btn">Get In Touch</a>
+    <div class="bench">
+      <div class="panel" role="img" aria-label="Terminal summarising SPI Slave VIP regression, coverage and assertion results">
+        <div class="bar"><i></i><i></i><i></i><span>spi_slave_vip</span></div>
+        <div id="term"></div>
+      </div>
+      <div class="panel">
+        <div class="bar"><i></i><i></i><i></i><span>apb_transfer.vcd</span></div>
+        <svg id="wave" viewBox="0 0 560 218" role="img" aria-label="APB waveform: a write with one wait state, followed by a read"></svg>
+        <p class="cap">An APB write with one wait state, then a read. The SETUP-to-ACCESS handoff is where one of my assertions caught an RTL timing bug.</p>
+      </div>
+    </div>
   </div>
 </header>
 
 <section id="about">
-  <div class="container">
-    <h2 class="section-title">About Me</h2>
-    <p class="section-intro">My engineering journey.</p>
-
-    <p class="about-text">
-      I am an Electronics and Communication Engineering
-      graduate working in the digital design verification
-      domain. My technical interests include RTL verification,
-      SystemVerilog, UVM-based testbench development,
-      assertions and functional coverage.
-
-      <br><br>
-
-      I enjoy exploring digital protocols, developing
-      verification environments and debugging design
-      behaviour to improve functional reliability.
-    </p>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="container">
-    <h2 class="section-title">Technical Skills</h2>
-    <p class="section-intro">Technologies and concepts.</p>
-
-    <div class="skills">
-      <span class="skill">Verilog</span>
-      <span class="skill">SystemVerilog</span>
-      <span class="skill">UVM</span>
-      <span class="skill">SVA</span>
-      <span class="skill">Functional Coverage</span>
-      <span class="skill">RTL Verification</span>
-      <span class="skill">APB</span>
-      <span class="skill">AHB</span>
-      <span class="skill">AXI</span>
-      <span class="skill">SPI</span>
-      <span class="skill">UART</span>
-      <span class="skill">STA</span>
-      <span class="skill">QuestaSim</span>
-      <span class="skill">Xcelium</span>
-      <span class="skill">JasperGold</span>
-      <span class="skill">SpyGlass</span>
-      <span class="skill">Shell Scripting</span>
-      <span class="skill">Python</span>
-    </div>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="container">
-    <h2 class="section-title">Selected Projects</h2>
-    <p class="section-intro">A selection of my verification work.</p>
-
-    <div class="projects">
-
-      <article class="project">
-        <div class="project-number">PROJECT 01</div>
-        <h3>APB-UART Verification</h3>
-        <p>
-          Developed a UVM-based verification environment
-          for an APB UART design. Worked on register access,
-          transmission and reception scenarios, interrupts,
-          buffering and assertion-based checks.
-        </p>
-        <div class="tags">
-          <span>SystemVerilog</span>
-          <span>UVM</span>
-          <span>APB</span>
-          <span>UART</span>
-          <span>SVA</span>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="project-number">PROJECT 02</div>
-        <h3>SPI Verification IP Development</h3>
-        <p>
-          Contributed to an in-house SPI verification IP,
-          focusing on slave-side interface development,
-          test scenarios, protocol behaviour and regression
-          debugging.
-        </p>
-        <div class="tags">
-          <span>SystemVerilog</span>
-          <span>UVM</span>
-          <span>SPI</span>
-          <span>Xcelium</span>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="project-number">PROJECT 03</div>
-        <h3>AHB Verification</h3>
-        <p>
-          Explored AHB-based verification through a
-          SystemVerilog testbench, focusing on bus
-          transactions and interface behaviour.
-        </p>
-        <div class="tags">
-          <span>SystemVerilog</span>
-          <span>AHB</span>
-          <span>RTL</span>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="project-number">PROJECT 04</div>
-        <h3>AXI Verification</h3>
-        <p>
-          Explored AXI protocol verification using
-          master-side testbench and DUT simulations,
-          including transaction-based testing.
-        </p>
-        <div class="tags">
-          <span>SystemVerilog</span>
-          <span>AXI</span>
-          <span>Simulation</span>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="container">
-    <h2 class="section-title">Experience</h2>
-    <p class="section-intro">Professional background.</p>
-
-    <div class="experience-card">
-      <h3>Design Verification Engineer</h3>
-      <p><strong>AndGate Informatics Pvt. Ltd.</strong></p>
-      <p>
-        Experience in digital design verification,
-        protocol-based testing, SystemVerilog,
-        UVM environments, simulation and debugging.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="container">
-    <div class="contact-box">
-      <h2 class="section-title">Let's Connect</h2>
-
-      <p>
-        Interested in digital hardware, design verification
-        and engineering opportunities? Feel free to connect.
-      </p>
-
-      <div class="buttons">
-        <a class="btn primary"
-           href="https://github.com/Nimish-Narula"
-           target="_blank" rel="noopener">
-          GitHub
-        </a>
-
-        <a class="btn"
-           href="https://www.linkedin.com/"
-           target="_blank" rel="noopener">
-          LinkedIn
-        </a>
+  <div class="wrap">
+    <div class="sec-h"><h2>About</h2><p>Scoreboard-driven, coverage-driven, and comfortable in the waveform viewer.</p></div>
+    <div class="about">
+      <div class="chip">
+        <div class="ph-note"><b>NN</b>Replace with your photo:<br>assets/photo.jpg</div>
+        <img id="photo" alt="Portrait of Nimish Narula">
+        <span class="frame"></span>
+        <div class="who"><b>Nimish Narula</b><span>Design Verification Engineer</span></div>
+      </div>
+      <div>
+        <p>I'm a Design Verification Engineer with a B.Tech in Electronics and Communication Engineering. I turn protocol specs into verification plans, build UVM environments around them, and track coverage gaps through to closure.</p>
+        <p>I write SVA to catch protocol violations and debug failing regressions through waveforms, scoreboard mismatches and transaction-level analysis. I'm looking for IP-level verification roles.</p>
+        <dl class="facts">
+          <div><dt>Based in</dt><dd>Delhi, India</dd></div>
+          <div><dt>Current role</dt><dd>Design Verification Engineer, AndGate Informatics</dd></div>
+          <div><dt>Looking for</dt><dd>IP-level verification roles</dd></div>
+        </dl>
       </div>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="container">
-    © 2026 Nimish Narula. Built with HTML & CSS.
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-h"><h2>Technical skills</h2><p>What I use to build and debug verification environments.</p></div>
+    <div class="rows">
+      <div class="row"><h3>Languages</h3><ul><li>SystemVerilog</li><li>Verilog</li><li>Shell scripting</li></ul></div>
+      <div class="row"><h3>Verification</h3><ul><li>UVM: agents, sequences, scoreboards, coverage</li><li>SVA</li><li>Verification planning</li><li>RAL basics</li></ul></div>
+      <div class="row"><h3>Protocols</h3><ul><li>AXI</li><li>AHB</li><li>APB</li><li>SPI</li><li>UART</li></ul></div>
+      <div class="row"><h3>Simulators</h3><ul><li>Cadence Xcelium</li><li>Siemens Questa</li><li>ModelSim</li></ul></div>
+      <div class="row"><h3>Formal and static</h3><ul><li>JasperGold (basics)</li><li>Synopsys SpyGlass linting checks</li></ul></div>
+      <div class="row"><h3>Fundamentals</h3><ul><li>RTL design</li><li>Digital logic</li><li>STA fundamentals</li><li>GLS basics</li><li>Linux</li><li>gVim</li></ul></div>
+    </div>
   </div>
-</footer>
+</section>
 
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-h"><h2>Experience</h2><p>Professional work, training and education.</p></div>
+    <div class="tl">
+      <div class="job now">
+        <h3>Design Verification Engineer</h3>
+        <div class="meta">AndGate Informatics Pvt. Ltd. &middot; Jun 2025 to present</div>
+        <ul>
+          <li>Build IP-level verification environments in SystemVerilog and UVM (driver, monitor, sequencer, scoreboard, reference model, covergroups) for serial and AMBA-bus interfaces.</li>
+          <li>Turn protocol specifications into verification plans, directed and constrained-random tests, and coverage models, then track gaps through to closure.</li>
+          <li>Write SVA properties for protocol timing and sequencing, and use assertion failures to localise RTL bugs.</li>
+          <li>Debug failing regressions using waveform analysis, scoreboard mismatches and log triage. Migrated a simulation environment from Cadence Xcelium to Siemens Questa.</li>
+          <li>Gained exposure to SoC-level verification workflows by analysing boot sequences, C-based build flows and system integration requirements to derive verification scenarios.</li>
+        </ul>
+      </div>
+      <div class="job now">
+        <h3>Design Verification Trainee</h3>
+        <div class="meta">Maven Silicon Softech Pvt. Ltd. &middot; Apr 2025 to present</div>
+        <ul>
+          <li>Structured training in digital design, Verilog HDL, RTL development, FSM design and synthesizable coding practices.</li>
+          <li>Hands-on RTL coding, simulation and testbench exercises alongside full-time work.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>B.Tech, Electronics &amp; Communication Engineering</h3>
+        <div class="meta">Dr. A.P.J. Abdul Kalam Technical University &middot; 2020 to 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-h"><h2>Featured projects</h2><p>Each card opens to show what was built and what was verified.</p></div>
+    <div class="flag" id="flag"></div>
+    <div class="sub"><h3>AMBA Protocol Verification</h3><p>Protocol-level verification environments for AXI, AHB and APB slaves.</p></div>
+    <div class="minis" id="minis"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap reach">
+    <div class="intro">
+      <div><h2>Let's talk verification.</h2><p>I'm looking for IP-level verification roles. Email is the quickest way to reach me, and my resume has the full detail.</p></div>
+      <a class="btn solid" data-resume download>Download resume</a>
+    </div>
+    <div>
+      <a class="crow" data-mail><b>Email</b><span class="id" data-mail-text></span><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a class="crow" data-gh target="_blank" rel="noopener"><b>GitHub</b><span class="id" data-gh-text></span><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a class="crow" data-li target="_blank" rel="noopener"><b>LinkedIn</b><span class="id" data-li-text></span><span class="go" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>&copy; 2026 Nimish Narula</span><span>Delhi, India</span></div></footer>
+
+<script>
+/* ============ EDIT HERE ============ */
+const CONFIG = {
+  resume:   "assets/Nimish_Narula_DV_Resume.pdf", // put your PDF at this path
+  photo:    "assets/photo.jpg",                   // put your photo at this path
+  github:   "https://github.com/Nimish-Narula",
+  linkedin: "https://www.linkedin.com/in/nimishnarula/",
+  email:    "nimishnarula2002@gmail.com"
+};
+
+/* Project cards. Set `link` to a project's GitHub documentation URL and its
+   "Documentation coming soon" label becomes a "View project" link. */
+const FLAGSHIP = [
+  { title:"SPI Slave Verification IP", wave:"1011001101", link:"",
+    sum:"A reusable SPI Slave VIP built inside an existing UVM environment, as part of a two-engineer team. I owned the slave-side architecture: sequencer, driver, monitor, transaction handling and scoreboard.",
+    rows:[["Ownership","Slave-side architecture, plus <b>16 slave-side tests</b> I developed"],
+          ["Regression","<b>41 tests</b>, all passing, in a master-to-slave loopback topology"],
+          ["Coverage","<b>96% functional coverage</b> on the combined master and slave VIP"],
+          ["Assertions","<b>13 SVA properties</b> in a reusable checker bound to master and slave (26 live instances)"]],
+    tags:["SystemVerilog","UVM","SVA","Xcelium","Questa"],
+    more:["Slave tests cover clock polarity and phase, 3-pin and 4-pin modes, MSB/LSB shifting, TX/RX right-justification, character length, chip-select hold and default, multi-CS and mid-transfer reset.",
+          "SVA checks cover CS and data stability at sampling edges, single active chip select, clock idle level, reset behaviour and legal character length.",
+          "The remaining coverage gaps come from master-slave configuration combinations not yet exercised in a fully independent master and slave setup.",
+          "Supported the Xcelium-to-Questa migration and master-slave integration."] },
+  { title:"APB-UART Verification (ARM CMSDK)", wave:"0110100110", link:"",
+    sum:"An independently built UVM environment for the ARM CMSDK APB-UART, with a scoreboard that compares transmitted data against received data.",
+    rows:[["Environment","<b>UVM</b> environment with a TX-versus-RX scoreboard"],
+          ["Registers","Reset values, DATA read/write, baud-divider changes"],
+          ["TX / RX","TX, RX and TX/RX loopback, FIFO behaviour, overrun detection, high-speed mode"],
+          ["Interrupts","Generation and clearing"],
+          ["Coverage","Functional coverage with covergroups and coverpoints"]],
+    find:"An SVA assertion on APB timing flagged an unexpected delay between the SETUP and ACCESS phases. I traced it to an RTL timing issue using waveform and signal analysis.",
+    tags:["SystemVerilog","UVM","SVA","APB","UART"] }
+];
+const AMBA = [
+  { title:"AXI Slave Verification", wave:"1100111000", link:"",
+    sum:"A UVM environment around an AXI slave: driver, monitor, sequencer, scoreboard, reference model and coverage.",
+    tags:["SystemVerilog","UVM","AXI"],
+    more:["FIXED, INCR and WRAP bursts with varying burst lengths and narrow transfers.","Backpressure, 4KB boundary checks, response codes, transaction IDs and out-of-order responses."] },
+  { title:"AHB Slave Verification", wave:"0101101011", link:"",
+    sum:"A UVM environment around an AHB slave, covering the pipelined nature of the bus.",
+    tags:["SystemVerilog","UVM","AHB"],
+    more:["NONSEQ, SEQ, BUSY and IDLE transfers, wait-state insertion and HREADY handling.","HRESP error responses, SINGLE, INCR and WRAP bursts, pipelined transfers and 1KB boundary checks."] },
+  { title:"APB Slave DUT & Testbench", wave:"0011100111", link:"",
+    sum:"An APB slave DUT I designed, with an independent SystemVerilog testbench: driver, monitor, scoreboard, reference model and functional coverage.",
+    tags:["SystemVerilog","APB","RTL"],
+    more:["Debugged timing issues on both the DUT side and the testbench side."] }
+];
+
+/* ============ Links, resume, photo ============ */
+document.querySelectorAll("[data-resume]").forEach(a=>{a.href=CONFIG.resume;a.setAttribute("download","")});
+document.querySelectorAll("[data-gh]").forEach(a=>a.href=CONFIG.github);
+document.querySelectorAll("[data-li]").forEach(a=>a.href=CONFIG.linkedin);
+document.querySelectorAll("[data-mail]").forEach(a=>a.href="mailto:"+CONFIG.email);
+document.querySelectorAll("[data-mail-text]").forEach(s=>s.textContent=CONFIG.email);
+const bare=u=>u.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"");
+document.querySelectorAll("[data-gh-text]").forEach(s=>s.textContent=bare(CONFIG.github));
+document.querySelectorAll("[data-li-text]").forEach(s=>s.textContent=bare(CONFIG.linkedin));
+const photo=document.getElementById("photo");
+photo.onerror=()=>photo.remove(); photo.src=CONFIG.photo;
+
+/* ============ Theme + mobile menu ============ */
+const root=document.documentElement;
+document.getElementById("theme").onclick=()=>{
+  const next=root.dataset.theme==="dark"?"light":"dark";
+  root.dataset.theme=next;
+  try{localStorage.setItem("theme",next)}catch(e){}
+};
+const menu=document.getElementById("menu"),links=document.getElementById("links");
+menu.onclick=()=>{const o=links.classList.toggle("open");menu.setAttribute("aria-expanded",o)};
+links.addEventListener("click",e=>{if(e.target.tagName==="A"){links.classList.remove("open");menu.setAttribute("aria-expanded","false")}});
+
+/* ============ Project cards ============ */
+function miniWave(bits){
+  let d="",x=0,w=92/bits.length,hi=3,lo=23;
+  for(let i=0;i<bits.length;i++){
+    const y=bits[i]==="1"?hi:lo;
+    d+=(i?"L"+x+","+y:"M0,"+y)+"L"+(x+w)+","+y; x+=w;
+  }
+  return '<svg class="mw" viewBox="0 0 92 26" aria-hidden="true"><path d="'+d+'"/></svg>';
+}
+let uid=0;
+function card(p,cls){
+  const id="d"+(uid++),c=document.createElement("article");c.className="card "+cls;
+  const link=p.link?'<a class="vp" href="'+p.link+'" target="_blank" rel="noopener">View project</a>':'<span class="vp off">Documentation coming soon</span>';
+  c.innerHTML='<div class="top"><h3>'+p.title+'</h3>'+miniWave(p.wave)+'</div><p>'+p.sum+'</p>'
+   +(p.rows?'<dl class="spec">'+p.rows.map(r=>"<div><dt>"+r[0]+"</dt><dd>"+r[1]+"</dd></div>").join("")+"</dl>":"")
+   +(p.find?'<div class="find"><span>Found through SVA</span>'+p.find+"</div>":"")
+   +'<div class="tags">'+p.tags.map(t=>"<span>"+t+"</span>").join("")+"</div>"
+   +'<div class="foot">'+(p.more?'<button class="more" aria-expanded="false" aria-controls="'+id+'">What I verified</button>':"<span></span>")+link+"</div>"
+   +(p.more?'<div class="drawer" id="'+id+'"><div><ul>'+p.more.map(m=>"<li>"+m+"</li>").join("")+"</ul></div></div>":"");
+  const b=c.querySelector(".more");
+  if(b)b.onclick=()=>{const o=c.classList.toggle("open");b.setAttribute("aria-expanded",o);b.textContent=o?"Hide details":"What I verified"};
+  return c;
+}
+FLAGSHIP.forEach(p=>document.getElementById("flag").appendChild(card(p,"flagc")));
+AMBA.forEach(p=>document.getElementById("minis").appendChild(card(p,"mini")));
+
+/* ============ Chip package pins + routing pulses ============ */
+(function(){
+  let d="";
+  for(let i=0;i<11;i++){const p=50+i*30;d+="M"+p+" 8V20M"+p+" 380V392M8 "+p+"H20M380 "+p+"H392";}
+  document.getElementById("pins").setAttribute("d",d);
+  document.querySelectorAll(".die .rt").forEach(p=>{const c=p.cloneNode();c.setAttribute("class","pl");p.after(c)});
+})();
+
+/* ============ APB waveform (SVG) ============ */
+(function(){
+  const svg=document.getElementById("wave"),NS="http://www.w3.org/2000/svg";
+  const X0=76,CW=60,N=8,RH=36,Y0=22;
+  const sigs=[
+    ["PCLK",null],
+    ["PSEL",   [0,1,1,1,0,1,1,0]],
+    ["PENABLE",[0,0,1,1,0,0,1,0]],
+    ["PWRITE", [0,1,1,1,0,0,0,0]],
+    ["PREADY", [0,0,0,1,0,0,1,0]]
+  ];
+  const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+  // phase bands: [startCycle, length, label]
+  [[1,1,"SETUP"],[2,2,"ACCESS"],[5,1,"SETUP"],[6,1,"ACCESS"]].forEach(p=>{
+    el("rect",{class:"ph",x:X0+p[0]*CW,y:Y0-6,width:p[1]*CW,height:RH*5+4});
+    const t=el("text",{x:X0+p[0]*CW+4,y:12});t.textContent=p[2];
+  });
+  sigs.forEach((s,r)=>{
+    const top=Y0+r*RH,hi=top+4,lo=top+RH-10;
+    const t=el("text",{x:4,y:lo-4});t.textContent=s[0];
+    let d="";
+    if(!s[1]){
+      for(let h=0;h<N*2;h++){
+        const x=X0+h*CW/2,y=h%2?lo:hi;
+        d+=(h?"L"+x+","+(h%2?hi:lo)+"L"+x+","+y:"M"+x+","+y)+"L"+(x+CW/2)+","+y;
+      }
+    }else{
+      s[1].forEach((v,i)=>{
+        const x=X0+i*CW,y=v?hi:lo;
+        d+=i?(s[1][i-1]!==v?"L"+x+","+(v?lo:hi)+"L"+x+","+y:"")+"L"+(x+CW)+","+y:"M"+x+","+y+"L"+(x+CW)+","+y;
+      });
+    }
+    el("path",{class:"sig",d:d,pathLength:1,style:"animation-delay:"+(r*.18)+"s"});
+  });
+  el("line",{class:"scan",x1:X0,x2:X0,y1:Y0-8,y2:Y0+RH*5});
+})();
+
+/* ============ Terminal typing ============ */
+(function(){
+  const out=document.getElementById("term");
+  const lines=[
+    ["p","$ make regress VIP=spi_slave"],
+    ["o","41 tests run, 41 passed (master-to-slave loopback)"],
+    ["p","$ report coverage --scope master,slave"],
+    ["o","functional coverage: 96%"],
+    ["p","$ report sva"],
+    ["o","13 properties bound, 26 live instances"],
+    ["o","# figures from my SPI Slave VIP work"]
+  ];
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cur='<span class="cur"></span>';
+  let html="";
+  if(still){out.innerHTML=lines.map(l=>'<div class="'+l[0]+'">'+l[1]+"</div>").join("")+cur;return}
+  let li=0,ci=0;
+  (function tick(){
+    if(li>=lines.length){out.innerHTML=html+cur;return}
+    const [k,txt]=lines[li];
+    if(k==="o"){html+='<div class="o">'+txt+"</div>";li++;out.innerHTML=html+cur;return setTimeout(tick,350)}
+    ci++;
+    out.innerHTML=html+'<div class="p">'+txt.slice(0,ci)+"</div>"+cur;
+    if(ci>=txt.length){html+='<div class="p">'+txt+"</div>";li++;ci=0;return setTimeout(tick,450)}
+    setTimeout(tick,28);
+  })();
+})();
+
+/* ============ Circuit traces with signal pulses ============ */
+(function(){
+  const cv=document.getElementById("circuit"),ctx=cv.getContext("2d");
+  const hero=cv.parentElement,CELL=36;
+  let W,H,paths=[],run=true,last=0;
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rnd=n=>Math.floor(Math.random()*n);
+
+  function build(){
+    const dpr=Math.min(devicePixelRatio||1,2);
+    W=cv.clientWidth;H=cv.clientHeight;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const cols=Math.floor(W/CELL),rows=Math.floor(H/CELL);
+    paths=[];
+    for(let n=0;n<Math.max(8,Math.floor(W/80));n++){
+      let x=rnd(cols+1),y=rnd(rows+1),horiz=Math.random()<.5,pts=[[x*CELL,y*CELL]];
+      for(let s=0,steps=4+rnd(5);s<steps;s++){
+        const len=(1+rnd(4))*(Math.random()<.5?-1:1);
+        if(horiz)x=Math.max(0,Math.min(cols,x+len));else y=Math.max(0,Math.min(rows,y+len));
+        const p=[x*CELL,y*CELL],q=pts[pts.length-1];
+        if(p[0]!==q[0]||p[1]!==q[1])pts.push(p);
+        horiz=!horiz;
+      }
+      if(pts.length<3)continue;
+      const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.abs(pts[i][0]-pts[i-1][0])+Math.abs(pts[i][1]-pts[i-1][1]));
+      paths.push({pts,cum,len:cum[cum.length-1],d:-Math.random()*300,v:50+Math.random()*60});
+    }
+  }
+  function at(p,d){
+    d=Math.max(0,Math.min(p.len,d));let i=1;
+    while(i<p.cum.length-1&&p.cum[i]<d)i++;
+    const t=(d-p.cum[i-1])/((p.cum[i]-p.cum[i-1])||1),a=p.pts[i-1],b=p.pts[i];
+    return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+  }
+  function draw(dt){
+    const fg=getComputedStyle(document.documentElement).getPropertyValue("--fg").trim();
+    ctx.clearRect(0,0,W,H);ctx.strokeStyle=fg;ctx.fillStyle=fg;ctx.lineWidth=1;
+    paths.forEach(p=>{
+      ctx.globalAlpha=.13;ctx.beginPath();p.pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke();
+      ctx.globalAlpha=.3;const e=p.pts[p.pts.length-1],s=p.pts[0];
+      ctx.strokeRect(s[0]-3,s[1]-3,6,6);ctx.fillRect(e[0]-2,e[1]-2,4,4);
+      p.d+=p.v*dt;if(p.d>p.len+120)p.d=-Math.random()*200;
+      if(p.d>0){
+        ctx.lineWidth=1.8;
+        for(let k=0;k<8;k++){
+          const a=at(p,p.d-k*5),b=at(p,p.d-k*5-5);
+          ctx.globalAlpha=.85*(1-k/8);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+        }
+        ctx.lineWidth=1;
+      }
+    });
+    ctx.globalAlpha=1;
+  }
+  function loop(t){
+    if(!run)return;
+    const dt=Math.min((t-last)/1000||0,.05);last=t;draw(dt);requestAnimationFrame(loop);
+  }
+  build();draw(0);
+  let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{build();draw(0)},150)});
+  if(still)return;
+  new IntersectionObserver(([e])=>{run=e.isIntersecting;if(run){last=performance.now();requestAnimationFrame(loop)}}).observe(hero);
+  document.getElementById("theme").addEventListener("click",()=>setTimeout(()=>draw(0),0));
+})();
+</script>
 </body>
 </html>
