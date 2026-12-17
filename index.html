@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Nimish Narula | Design Verification Engineer specializing in SystemVerilog, UVM and digital protocol verification.">
+
+<title>Nimish Narula | Design Verification Engineer</title>
+
+<style>
+:root {
+  --bg: #080d18;
+  --panel: #101a2b;
+  --text: #edf3ff;
+  --muted: #9baac0;
+  --blue: #55b8ff;
+  --border: #23334a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 88%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* Navigation */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(8,13,24,.94);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.navbar {
+  min-height: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+}
+
+/* Hero */
+
+.hero {
+  min-height: 590px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 90px 0;
+}
+
+.tag {
+  color: var(--blue);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(43px, 7vw, 78px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin-bottom: 22px;
+}
+
+h1 span {
+  color: var(--blue);
+}
+
+.hero p {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.btn {
+  padding: 11px 22px;
+  border: 1px solid var(--blue);
+  color: var(--blue);
+  border-radius: 5px;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.btn.primary {
+  background: var(--blue);
+  color: #08111d;
+  font-weight: bold;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/* Sections */
+
+section {
+  padding: 80px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-title {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.section-intro {
+  color: var(--muted);
+  margin-bottom: 35px;
+}
+
+.about-text {
+  max-width: 800px;
+  color: var(--muted);
+}
+
+/* Skills */
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skill {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 9px 16px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+/* Projects */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.project {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 26px;
+  border-radius: 9px;
+  transition: .25s;
+}
+
+.project:hover {
+  transform: translateY(-5px);
+  border-color: var(--blue);
+}
+
+.project-number {
+  color: var(--blue);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.project h3 {
+  margin: 13px 0;
+  font-size: 20px;
+}
+
+.project p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.tags span {
+  background: #192b40;
+  color: var(--blue);
+  padding: 4px 9px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+/* Experience */
+
+.experience-card {
+  background: var(--panel);
+  border-left: 3px solid var(--blue);
+  padding: 25px;
+  border-radius: 5px;
+}
+
+.experience-card p {
+  color: var(--muted);
+}
+
+/* Contact */
+
+.contact-box {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 35px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  margin: 12px 0 22px;
+}
+
+footer {
+  padding: 25px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Mobile */
+
+@media(max-width:700px) {
+  .navbar {
+    flex-direction: column;
+    padding: 14px 0;
+    gap: 12px;
+  }
+
+  .nav-links {
+    gap: 13px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 480px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container navbar">
+    <a href="#" class="logo">NIMISH<span>.</span></a>
+
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="container hero">
+  <div class="tag">Design Verification Engineer</div>
+
+  <h1>Hi, I'm<br><span>Nimish Narula.</span></h1>
+
+  <p>
+    Electronics and Communication Engineer with experience
+    in digital design verification, SystemVerilog, UVM
+    and protocol-based verification. Interested in building
+    reliable and thoroughly verified digital systems.
+  </p>
+
+  <div class="buttons">
+    <a href="#projects" class="btn primary">Explore Projects</a>
+    <a href="#contact" class="btn">Get In Touch</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-intro">My engineering journey.</p>
+
+    <p class="about-text">
+      I am an Electronics and Communication Engineering
+      graduate working in the digital design verification
+      domain. My technical interests include RTL verification,
+      SystemVerilog, UVM-based testbench development,
+      assertions and functional coverage.
+
+      <br><br>
+
+      I enjoy exploring digital protocols, developing
+      verification environments and debugging design
+      behaviour to improve functional reliability.
+    </p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-intro">Technologies and concepts.</p>
+
+    <div class="skills">
+      <span class="skill">Verilog</span>
+      <span class="skill">SystemVerilog</span>
+      <span class="skill">UVM</span>
+      <span class="skill">SVA</span>
+      <span class="skill">Functional Coverage</span>
+      <span class="skill">RTL Verification</span>
+      <span class="skill">APB</span>
+      <span class="skill">AHB</span>
+      <span class="skill">AXI</span>
+      <span class="skill">SPI</span>
+      <span class="skill">UART</span>
+      <span class="skill">STA</span>
+      <span class="skill">QuestaSim</span>
+      <span class="skill">Xcelium</span>
+      <span class="skill">JasperGold</span>
+      <span class="skill">SpyGlass</span>
+      <span class="skill">Shell Scripting</span>
+      <span class="skill">Python</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title">Selected Projects</h2>
+    <p class="section-intro">A selection of my verification work.</p>
+
+    <div class="projects">
+
+      <article class="project">
+        <div class="project-number">PROJECT 01</div>
+        <h3>APB-UART Verification</h3>
+        <p>
+          Developed a UVM-based verification environment
+          for an APB UART design. Worked on register access,
+          transmission and reception scenarios, interrupts,
+          buffering and assertion-based checks.
+        </p>
+        <div class="tags">
+          <span>SystemVerilog</span>
+          <span>UVM</span>
+          <span>APB</span>
+          <span>UART</span>
+          <span>SVA</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-number">PROJECT 02</div>
+        <h3>SPI Verification IP Development</h3>
+        <p>
+          Contributed to an in-house SPI verification IP,
+          focusing on slave-side interface development,
+          test scenarios, protocol behaviour and regression
+          debugging.
+        </p>
+        <div class="tags">
+          <span>SystemVerilog</span>
+          <span>UVM</span>
+          <span>SPI</span>
+          <span>Xcelium</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-number">PROJECT 03</div>
+        <h3>AHB Verification</h3>
+        <p>
+          Explored AHB-based verification through a
+          SystemVerilog testbench, focusing on bus
+          transactions and interface behaviour.
+        </p>
+        <div class="tags">
+          <span>SystemVerilog</span>
+          <span>AHB</span>
+          <span>RTL</span>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-number">PROJECT 04</div>
+        <h3>AXI Verification</h3>
+        <p>
+          Explored AXI protocol verification using
+          master-side testbench and DUT simulations,
+          including transaction-based testing.
+        </p>
+        <div class="tags">
+          <span>SystemVerilog</span>
+          <span>AXI</span>
+          <span>Simulation</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <h2 class="section-title">Experience</h2>
+    <p class="section-intro">Professional background.</p>
+
+    <div class="experience-card">
+      <h3>Design Verification Engineer</h3>
+      <p><strong>AndGate Informatics Pvt. Ltd.</strong></p>
+      <p>
+        Experience in digital design verification,
+        protocol-based testing, SystemVerilog,
+        UVM environments, simulation and debugging.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <h2 class="section-title">Let's Connect</h2>
+
+      <p>
+        Interested in digital hardware, design verification
+        and engineering opportunities? Feel free to connect.
+      </p>
+
+      <div class="buttons">
+        <a class="btn primary"
+           href="https://github.com/Nimish-Narula"
+           target="_blank" rel="noopener">
+          GitHub
+        </a>
+
+        <a class="btn"
+           href="https://www.linkedin.com/"
+           target="_blank" rel="noopener">
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 Nimish Narula. Built with HTML & CSS.
+  </div>
+</footer>
+
+</body>
+</html>
